@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),screen=$('#screen'),chrome=$('#chrome'),lay
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const asset=(n,ext='svg')=>'assets/'+n+'.'+ext;
 const icon=(n)=>'<img class="icon" src="'+asset(n)+'" alt="">';
-const photo=n=>/\.(jpg|png|webp)$/.test(n)?'assets/'+n:asset(n,'png'),recipe=id=>recipes.find(r=>r.id===id);
+const photo=n=>/\.(jpg|png|webp)$/.test(n)?'assets/'+n:asset(n,'webp'),recipe=id=>recipes.find(r=>r.id===id);
 const act=(action,label,inner,extra='')=>'<button data-action="'+action+'" aria-label="'+esc(label)+'" '+extra+'>'+inner+'</button>';
 let state;try{state=JSON.parse(localStorage.getItem('ba-saving-v2'))||initial();}catch{state=initial();}
 let view='home',active='panzanella',folderId='all',modal=null,query='',typeFilter='',allResults=false,sort='recent',history=[],returnFocus=null,toastTimer,drawerTimer;
