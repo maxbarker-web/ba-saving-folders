@@ -1,0 +1,52 @@
+/* Web equivalents of BADesignSystem + AppUI, rather than the Verso web system.
+   Layout sources: XLargeCardView, RecipeCard, RecipeCarousel, SectionHeaderTitleView.
+   Screen geometry and the decorative phone shell remain prototype-specific. */
+@font-face{font-family:"BA Owners Narrow";src:url("assets/OwnersNarrow-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"BA Work Sans";src:url("assets/WorkSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"BA Work Sans";src:url("assets/WorkSans-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+body,button,input,textarea{font-family:var(--ba-font-body);font-synthesis:none}
+.phone,#screen,.sheet,.card,.folder{color:var(--ba-color-text-primary);background:var(--ba-color-surface-primary)}
+.app-header{background:var(--ba-color-surface-feature)}
+/* XLargeCardView: base horizontal inset + XL headline inset = 48 pt per side. */
+.hero-text{padding:var(--ba-space-base) var(--ba-page-gutter) var(--ba-space-lg)}
+.hero-text>button{display:block;width:100%}
+.hero-text h1{font:var(--ba-weight-bold) var(--ba-size-xl)/var(--ba-line-xl) var(--ba-font-display);letter-spacing:var(--ba-tracking-displaysans);max-width:none;width:100%;padding:0 var(--ba-space-xl);margin:0 0 var(--ba-space-sm)}
+.hero-byline{font:var(--ba-weight-regular) var(--ba-size-xs)/var(--ba-line-xxs) var(--ba-font-body);letter-spacing:var(--ba-tracking-sm);margin:0 0 var(--ba-space-sm);gap:var(--ba-space-xs);min-height:30px}
+.hero-text p{font:var(--ba-weight-regular) var(--ba-size-xs2)/var(--ba-line-xxs) var(--ba-font-body);gap:var(--ba-space-xxs);margin:0}
+.hero-media{width:100%;height:auto;aspect-ratio:1}
+.hero-save{right:var(--ba-space-xs);bottom:var(--ba-space-xs)}
+/* Home rows use the same 16 pt content gutter and 12 pt carousel gap. */
+.home-body{background:var(--ba-color-background-secondary);padding:var(--ba-space-base) 0 120px}
+.topics{padding-inline:var(--ba-page-gutter);gap:var(--ba-space-xs);margin-bottom:var(--ba-space-base)}
+.topics button{border-radius:var(--ba-radius-lg);font-size:var(--ba-size-xxs);letter-spacing:var(--ba-tracking-sm);background:var(--ba-color-surface-primary)}
+.home-carousel{margin:0 0 var(--ba-space-base)}
+.home-carousel>h2{margin:0 var(--ba-page-gutter) var(--ba-space-base)}
+.eyebrow{font:var(--ba-weight-medium) var(--ba-size-xs)/var(--ba-line-xxs) var(--ba-font-body);letter-spacing:var(--ba-tracking-sm);text-transform:uppercase;color:var(--ba-color-text-primary)}
+.horizontal{padding:0 var(--ba-page-gutter) var(--ba-space-base);gap:var(--ba-space-sm);scroll-padding-inline:var(--ba-page-gutter)}
+.horizontal .card{flex:0 0 214px;width:214px}
+.horizontal .card.small{flex-basis:138px;width:138px}
+.home-grid{padding-inline:var(--ba-page-gutter)}
+.home-grid>h2{margin:0 0 var(--ba-space-base)}
+/* RecipeCard large and medium variants share card shape, save size and tokens. */
+.card,.folder{border-radius:var(--ba-radius-xs);box-shadow:var(--ba-card-shadow)}
+.card-title,.folder h2,.drawer-info h2{font-family:var(--ba-font-display);font-weight:var(--ba-weight-bold);letter-spacing:var(--ba-tracking-displaysansmd)}
+.card.large .card-title{font-size:var(--ba-size-md);line-height:var(--ba-line-sm2);height:80px;min-height:80px;padding:var(--ba-space-xs) var(--ba-space-xs) 0;margin:0;text-align:left}
+.card.large .byline{font:var(--ba-weight-regular) var(--ba-size-xs)/var(--ba-line-xxs) var(--ba-font-body);letter-spacing:var(--ba-tracking-sm);padding:0 var(--ba-space-xs);height:14px;min-height:14px;margin:var(--ba-space-xs) 0;text-align:left}
+.card .metadata{font:var(--ba-weight-regular) var(--ba-size-xs2)/var(--ba-line-xxs) var(--ba-font-body);color:var(--ba-color-text-tertiary);padding:var(--ba-space-xs);min-height:31px;border-top:1px solid var(--ba-color-border-subtle)}
+.card.small .card-title{font-size:var(--ba-size-sm);line-height:17px;letter-spacing:var(--ba-tracking-displaysans);height:50px;min-height:50px;padding:var(--ba-space-xs);margin:0}
+.card-save{overflow:hidden}
+.card .card-save{right:var(--ba-space-xs)}
+.card .card-save .icon{width:24px;height:24px}
+.recipe-grid,.folders{gap:var(--ba-space-sm)}
+.content,.recipe-content{padding-inline:var(--ba-page-gutter)}
+.folder h2,.drawer-info h2{font-size:var(--ba-size-md);line-height:var(--ba-line-sm2)}
+.folder-info{padding:var(--ba-space-xs)}
+.folder-header{padding-inline:var(--ba-page-gutter)}
+.folder-header h1{font-family:var(--ba-font-display);font-size:var(--ba-size-displaysansxl);line-height:var(--ba-line-displaysansxl);letter-spacing:var(--ba-tracking-displaysans)}
+.new,.count,.byline,.drawer-info,.sheet-title,.name-form,.input-wrap input,.tabs button,.filters button{font-family:var(--ba-font-body)}
+.count{background:var(--ba-color-background-secondary)}
+.primary{background:var(--ba-color-interactive-primary);color:var(--ba-color-text-inverse,var(--ba-color-surface-primary));border-radius:var(--ba-radius-lg)}
+.sheet{border-radius:var(--ba-radius-base) var(--ba-radius-base) 0 0}
+.recipe-content>h1{font-family:var(--ba-font-display)}
+
+.hero-save .icon[src*="saved-imgBookmark2"],.card-save .icon[src*="saved-imgBookmark2"]{filter:brightness(0) invert(1)}
