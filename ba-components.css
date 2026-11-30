@@ -51,3 +51,5 @@ body,button,input,textarea{font-family:var(--ba-font-body);font-synthesis:none}
 
 .hero-save .icon[src*="saved-imgBookmark2"],.card-save .icon[src*="saved-imgBookmark2"]{filter:brightness(0) invert(1)}
 .drawer-row[aria-pressed="true"]>.icon,.saved-heading button>.icon,.saved-heading>.icon{filter:brightness(0)}
+.recipe-nav [data-action="save"]>.icon{filter:brightness(0)}
+#toast>.icon{filter:brightness(0) invert(1)}
