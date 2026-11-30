@@ -1,0 +1,19 @@
+# Bon Appétit saving and folders prototype
+
+Interactive browser showcase. Start on Home, save from a card or open a recipe, select multiple folders, create a folder, and explore Saved. Folder pages, rename, delete, unsave, search, filters and the signed-out / empty / first-save states are implemented with local browser state.
+
+The profile icon on Home opens demo states: populated saves, one saved recipe with no folders, empty saves, and signed out. The restart icon restores the default.
+
+This is a standalone demo. Sign-in is simulated and changes remain in localStorage. Counts reflect the local recipe sample. The app and source Figma file are unchanged.
+
+## Design references
+- Main saving page: https://www.figma.com/design/87CJjhSzdPoEPvaYzI6qkV/The-BA-App?node-id=27288-132838
+- Saved Area / Folders: https://www.figma.com/design/87CJjhSzdPoEPvaYzI6qkV/The-BA-App?node-id=27477-276380
+- Phone shell: https://maxbarker-web.github.io/ba-recipe-rating/
+- Home layout was checked against the installed BA production app (8.0.0 build 63), 30 November 2026.
+- Current Home hero: https://www.bonappetit.com/recipe/pasta-with-brown-butter-whole-lemon-and-parmesan
+
+The Figma test recipe's placeholder introduction and ingredients are retained to match that design. Other recipe cards open a basic detail preview; saving works on every card. Live recipe/account services and full editorial content for the sample catalogue are outside this demo.
+
+Serve index.html with a static server. The included browser test covers saving, folder selection and creation, rename/cancel, empty folders, delete/Undo, saved search, all results, filters, first-save flow, signed-out state, ingredient controls, persistence and responsive layout.
+
