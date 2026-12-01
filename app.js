@@ -79,7 +79,6 @@ const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,
 if(a==='dismiss'){closeModal();return;}
 if(a==='save'||a==='card-save'){startSave(id||active);return;}
 if(a==='toggle-folder'){const f=state.folders.find(f=>f.id===id);if(f.items.includes(active)){f.items=f.items.filter(x=>x!==active);}else{f.items=[active,...f.items];f.lastAddedOrder=nextFolderAddition();}persist();renderModal();return;}
-if(a==='new'&&view==='saved'&&!modal&&state.saved.length){active=state.saved[0];show({kind:'drawer'});return;}
 if(a==='new'||a==='rename'){show({kind:a,id,from:modal?.kind==='drawer'?'drawer':null});return;}
 if(a==='recipe-menu'||a==='folder-menu'){show({kind:a,id});return;}
 if(a==='manage'){active=id;show({kind:'drawer'});return;}
