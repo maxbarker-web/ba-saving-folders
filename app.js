@@ -12,7 +12,8 @@ let view='home',active='panzanella',folderId='all',modal=null,query='',typeFilte
 const checked=new Set(),scrollPositions=new Map();
 const persist=()=>localStorage.setItem('ba-saving-v2',JSON.stringify(state));
 const currentFolder=()=>state.folders.find(f=>f.id===folderId);
-const orderedFolders=()=>[...state.folders].sort((a,b)=>(b.lastAddedOrder||0)-(a.lastAddedOrder||0));
+// Populated folders precede empty folders, even for older saves without addition metadata.
+const orderedFolders=()=>[...state.folders].sort((a,b)=>Number(b.items.length>0)-Number(a.items.length>0)||(b.lastAddedOrder||0)-(a.lastAddedOrder||0));
 const nextFolderAddition=()=>{state.folderAdditionCounter=Math.max(state.folderAdditionCounter||0,...state.folders.map(f=>f.lastAddedOrder||0))+1;return state.folderAdditionCounter;};
 const isSaved=id=>state.saved.includes(id);
 const count=f=>f.items.filter(isSaved).length;
