@@ -23,8 +23,8 @@ Serve index.html with a static server. The included browser test covers saving, 
 
 Folder covers follow folder-addition order (newest first). The drawer uses the newest recipe, while folder cards use up to four newest recipes with the Figma 1/2/3/4-image layouts. Removing an item reveals the next newest; removing and adding it again makes it newest. Existing browser saves migrate from the previous append-order format without resetting saved recipes.
 
-Folders in the Saved grid and saving drawer share a newest-addition-first order. All Saved Recipes remains pinned before user folders. Recipe additions (including initial creation with a recipe) promote a folder; removals and renames do not. The last-addition order is stored in browser state and survives reload.
+Folders in the Saved grid and saving drawer share a newest-activity-first order. All Saved Recipes remains pinned before user folders. Creating a folder, even when empty, or adding a recipe promotes it; renames do not. The last-addition order is stored in browser state and survives reload.
 
-Empty folders always follow populated folders in both lists, including older browser saves that have no recorded addition order. Among populated folders, the most recent recipe addition sorts first. Removing the final recipe moves a folder into the empty group.
+A newly created empty folder appears at the top after All Saved and moves down as other folders are created or receive recipes. Previously emptied folders and old empty demo folders stay below active folders. Removing the final recipe demotes a previously populated folder.
 
 The Saved-page New action opens the New folder name input directly and creates an empty folder. New inside the saving drawer opens the same creation sheet, then returns to the drawer with the current recipe added to the new folder.

@@ -12,8 +12,9 @@ let view='home',active='panzanella',folderId='all',modal=null,query='',typeFilte
 const checked=new Set(),scrollPositions=new Map();
 const persist=()=>localStorage.setItem('ba-saving-v2',JSON.stringify(state));
 const currentFolder=()=>state.folders.find(f=>f.id===folderId);
-// Populated folders precede empty folders, even for older saves without addition metadata.
-const orderedFolders=()=>[...state.folders].sort((a,b)=>Number(b.items.length>0)-Number(a.items.length>0)||(b.lastAddedOrder||0)-(a.lastAddedOrder||0));
+// Creation and recipe additions share an activity order. Previously emptied folders stay below active ones.
+const folderActivity=f=>(f.items.length||f.isNewEmpty)?(f.lastAddedOrder||0):0;
+const orderedFolders=()=>[...state.folders].sort((a,b)=>folderActivity(b)-folderActivity(a)||Number(b.items.length>0)-Number(a.items.length>0));
 const nextFolderAddition=()=>{state.folderAdditionCounter=Math.max(state.folderAdditionCounter||0,...state.folders.map(f=>f.lastAddedOrder||0))+1;return state.folderAdditionCounter;};
 const isSaved=id=>state.saved.includes(id);
 const count=f=>f.items.filter(isSaved).length;
@@ -67,7 +68,7 @@ else if(k==='filters'){cls+=' filter-sheet';body='<h2 class="sheet-title">Filter
 else if(k==='comments'){cls+=' comment-sheet';body='<h2 class="sheet-title">Comments</h2><div class="demo-comments">'+state.comments.filter(c=>c.id===active).map(c=>'<article><span class="eyebrow">You · Just now</span><p>'+esc(c.text)+'</p></article>').join('')+'<p class="prototype-note">Recipe discussion preview</p></div><form class="comment-form"><textarea aria-label="Your comment" placeholder="Add your comment" required></textarea><button class="primary">Post comment</button></form>';}
 layers.innerHTML=act('dismiss','Dismiss dialog','','class="shade"')+'<section class="'+cls+'" role="dialog" aria-modal="true" aria-label="'+esc(k==='drawer'?'Save to folders':k==='new'?'New folder':k==='rename'?'Rename folder':k)+'">'+act('dismiss','Close dialog','','class="handle"')+body+'</section>';
 const handle=$('.handle');let sy;handle.onpointerdown=e=>{sy=e.clientY;handle.setPointerCapture(e.pointerId);};handle.onpointerup=e=>{if(e.clientY-sy>35)closeModal();};
-if(k==='new'||k==='rename'){const input=$('#folder-name'),commit=$('#commit-name');const validate=()=>{const name=input.value.trim(),duplicate=state.folders.some(f=>f.id!==modal.id&&f.name.toLowerCase()===name.toLowerCase());commit.disabled=!name||duplicate;$('.name-error').textContent=duplicate?'A folder with this name already exists.':'';};input.oninput=validate;validate();$('.name-form').onsubmit=e=>{e.preventDefault();validate();if(commit.disabled)return;const name=input.value.trim(),from=modal.from;if(k==='new'){state.folders.push({id:'folder-'+Date.now(),name,items:from==='drawer'?[active]:[],lastAddedOrder:from==='drawer'?nextFolderAddition():0});}else state.folders.find(f=>f.id===modal.id).name=name;
+if(k==='new'||k==='rename'){const input=$('#folder-name'),commit=$('#commit-name');const validate=()=>{const name=input.value.trim(),duplicate=state.folders.some(f=>f.id!==modal.id&&f.name.toLowerCase()===name.toLowerCase());commit.disabled=!name||duplicate;$('.name-error').textContent=duplicate?'A folder with this name already exists.':'';};input.oninput=validate;validate();$('.name-form').onsubmit=e=>{e.preventDefault();validate();if(commit.disabled)return;const name=input.value.trim(),from=modal.from;if(k==='new'){state.folders.push({id:'folder-'+Date.now(),name,items:from==='drawer'?[active]:[],lastAddedOrder:nextFolderAddition(),isNewEmpty:from!=='drawer'});}else state.folders.find(f=>f.id===modal.id).name=name;
 modal=from==='drawer'?{kind:'drawer'}:null;persist();const previousScroll=screen.scrollTop;render(true);screen.scrollTop=previousScroll;notify(k==='new'?'Folder created':'Folder renamed');};input.focus({preventScroll:true});}
 else if(k==='comments')$('.comment-form').onsubmit=e=>{e.preventDefault();const text=$('.comment-form textarea').value.trim();if(!text)return;state.comments.push({id:active,text});persist();renderModal();};
 else focusModal();}
@@ -78,7 +79,7 @@ const key=e.target.closest('[data-key]');if(key){e.preventDefault();const input=
 const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,id=b.dataset.id;
 if(a==='dismiss'){closeModal();return;}
 if(a==='save'||a==='card-save'){startSave(id||active);return;}
-if(a==='toggle-folder'){const f=state.folders.find(f=>f.id===id);if(f.items.includes(active)){f.items=f.items.filter(x=>x!==active);}else{f.items=[active,...f.items];f.lastAddedOrder=nextFolderAddition();}persist();renderModal();return;}
+if(a==='toggle-folder'){const f=state.folders.find(f=>f.id===id);if(f.items.includes(active)){f.items=f.items.filter(x=>x!==active);}else{f.items=[active,...f.items];f.isNewEmpty=false;f.lastAddedOrder=nextFolderAddition();}persist();renderModal();return;}
 if(a==='new'||a==='rename'){show({kind:a,id,from:modal?.kind==='drawer'?'drawer':null});return;}
 if(a==='recipe-menu'||a==='folder-menu'){show({kind:a,id});return;}
 if(a==='manage'){active=id;show({kind:'drawer'});return;}
