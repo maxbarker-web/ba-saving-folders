@@ -53,3 +53,9 @@ body,button,input,textarea{font-family:var(--ba-font-body);font-synthesis:none}
 .drawer-row[aria-pressed="true"]>.icon,.saved-heading button>.icon,.saved-heading>.icon{filter:brightness(0)}
 .recipe-nav [data-action="save"]>.icon{filter:brightness(0)}
 #toast>.icon{filter:brightness(0) invert(1)}
+/* PageFolders: newest first; two stacked, three with a full-width lead tile. */
+.folder-art[data-count] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.folder-art[data-count]>img{width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto;object-fit:cover}
+.folder-art[data-count="1"]{grid-template-columns:1fr;grid-template-rows:1fr}
+.folder-art[data-count="2"]{grid-template-columns:1fr}
+.folder-art[data-count="3"]>img:first-child{grid-column:1 / -1}

@@ -1,4 +1,4 @@
-import {recipes,initial,testIngredients,testSteps} from './data.js';
+import {recipes,initial,testIngredients,testSteps} from './data.js?v=6';
 const $=s=>document.querySelector(s),screen=$('#screen'),chrome=$('#chrome'),layers=$('#layers'),phone=$('#phone');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const asset=(n,ext='svg')=>'assets/'+n+'.'+ext;
@@ -6,6 +6,8 @@ const icon=(n)=>'<img class="icon" src="'+asset(n)+'" alt="">';
 const photo=n=>/\.(jpg|png|webp)$/.test(n)?'assets/'+n:asset(n,'webp'),recipe=id=>recipes.find(r=>r.id===id);
 const act=(action,label,inner,extra='')=>'<button data-action="'+action+'" aria-label="'+esc(label)+'" '+extra+'>'+inner+'</button>';
 let state;try{state=JSON.parse(localStorage.getItem('ba-saving-v2'))||initial();}catch{state=initial();}
+// Older previews appended additions; migrate their saved folder order once.
+if(!state.folderCoverOrder){state.folders.forEach(f=>f.items.reverse());state.folderCoverOrder=1;}
 let view='home',active='panzanella',folderId='all',modal=null,query='',typeFilter='',allResults=false,sort='recent',history=[],returnFocus=null,toastTimer,drawerTimer;
 const checked=new Set(),scrollPositions=new Map();
 const persist=()=>localStorage.setItem('ba-saving-v2',JSON.stringify(state));
@@ -21,7 +23,7 @@ function nav(){return '<nav class="bottom-nav" aria-label="App navigation"><div 
 function top(title){return '<header class="topbar"><span>'+esc(title)+'</span></header>';}
 function folderHeader(f){return '<header class="folder-header"><div class="folder-toolbar">'+act('back','Back', '<img class="icon" src="assets/chevronback.svg" alt="">','class="round glass"')+act(f.id==='all'?'search':'folder-menu',f.id==='all'?'Search saved recipes':'Folder options',f.id==='all'?icon('create-imgSearchIcon'):'•••','class="round glass" data-id="'+f.id+'"')+'</div><h1>'+esc(f.name)+'</h1><span class="count">'+f.items.length+' RECIPES</span></header>';}
 function card(r,{small=false,home=false}={}){const menu=!home&&view!=='search';return '<article class="card '+(small?'small':'large')+'">'+act('open-recipe','Open '+r.name,'<img class="card-photo" src="'+photo(r.image)+'" alt=""><h2 class="card-title">'+esc(r.name)+'</h2>','class="card-open" data-id="'+r.id+'"')+act(menu?'recipe-menu':'card-save',menu?'Options for '+r.name:(isSaved(r.id)?'Manage saved '+r.name:'Save '+r.name),menu?'•••':bookmark(isSaved(r.id)),'class="card-save '+(menu?'dots':'')+'" data-id="'+r.id+'"')+(!small?'<div class="byline">'+esc(r.author)+'</div><div class="metadata"><span>'+esc(r.time)+'</span><span>4.5 '+icon('recipe-imgStarIcon1')+'</span></div>':'')+'</article>';}
-function cover(f,drawer=false){const items=f.items.map(recipe).filter(Boolean);if(!items.length)return '<div class="'+(drawer?'drawer-cover':'folder-art single')+'">'+icon('saved-imgFolderSimple')+'</div>';return drawer?'<div class="drawer-cover"><img src="'+photo(items[0].image)+'" alt=""></div>':'<div class="folder-art '+(items.length===1?'single':'')+'">'+items.slice(0,4).map(r=>'<img src="'+photo(r.image)+'" alt="">').join('')+'</div>';}
+function cover(f,drawer=false){const items=f.items.map(recipe).filter(Boolean);if(!items.length)return '<div class="'+(drawer?'drawer-cover':'folder-art single')+'">'+icon('saved-imgFolderSimple')+'</div>';return drawer?'<div class="drawer-cover"><img src="'+photo(items[0].image)+'" alt=""></div>':'<div class="folder-art '+(items.length===1?'single':'')+'" data-count="'+Math.min(items.length,4)+'">'+items.slice(0,4).map(r=>'<img src="'+photo(r.image)+'" alt="">').join('')+'</div>';}
 function folderCard(f){return '<article class="folder">'+act('folder',f.name,(f.id==='all'?'<div class="folder-art single all">'+icon('saved-imgBookmark2')+'</div>':cover(f))+'<div class="folder-info"><h2>'+esc(f.name)+'</h2><span class="count">'+f.items.length+'</span></div>','class="folder-main" data-id="'+f.id+'"')+(f.id!=='all'?act('folder-menu','Options for '+f.name,'•••','class="more" data-id="'+f.id+'"'):'')+'</article>';}
 function filtered(ids){let rr=ids.map(recipe).filter(Boolean);if(query)rr=rr.filter(r=>(r.name+' '+r.type).toLowerCase().includes(query.toLowerCase()));if(typeFilter)rr=rr.filter(r=>r.type===typeFilter);if(sort==='az')rr.sort((a,b)=>a.name.localeCompare(b.name));return rr;}
 function grid(ids){const rr=filtered(ids);return rr.length?'<div class="recipe-grid">'+rr.map(r=>card(r)).join('')+'</div>':'<div class="empty folder-empty">'+bookmark(true)+'<p>'+(query?'No saved recipes found':'Nothing here yet')+'</p></div>';}
@@ -73,7 +75,7 @@ const key=e.target.closest('[data-key]');if(key){e.preventDefault();const input=
 const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,id=b.dataset.id;
 if(a==='dismiss'){closeModal();return;}
 if(a==='save'||a==='card-save'){startSave(id||active);return;}
-if(a==='toggle-folder'){const f=state.folders.find(f=>f.id===id);f.items=f.items.includes(active)?f.items.filter(x=>x!==active):[...f.items,active];persist();renderModal();return;}
+if(a==='toggle-folder'){const f=state.folders.find(f=>f.id===id);f.items=f.items.includes(active)?f.items.filter(x=>x!==active):[active,...f.items];persist();renderModal();return;}
 if(a==='new'&&view==='saved'&&!modal&&state.saved.length){active=state.saved[0];show({kind:'drawer'});return;}
 if(a==='new'||a==='rename'){show({kind:a,id,from:modal?.kind==='drawer'?'drawer':null});return;}
 if(a==='recipe-menu'||a==='folder-menu'){show({kind:a,id});return;}

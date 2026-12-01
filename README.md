@@ -20,3 +20,5 @@ Serve index.html with a static server. The included browser test covers saving, 
 
 ## Design-system mapping
 `ba-tokens.css` is generated from the local BADesignSystem design_tokens.json light-theme, spacing, radius and typography primitives. `ba-components.css` ports the AppUI layout rules from XLargeCardView (16pt content inset plus 32pt title inset), RecipeCard (138pt medium / 214pt large), RecipeCarousel (16pt gutters, 12pt gaps), and SectionHeaderTitleView. Fonts are copied from the same BADesignSystem font bundle as the app. Native SwiftUI components are represented by HTML/CSS equivalents in this browser demo.
+
+Folder covers follow folder-addition order (newest first). The drawer uses the newest recipe, while folder cards use up to four newest recipes with the Figma 1/2/3/4-image layouts. Removing an item reveals the next newest; removing and adding it again makes it newest. Existing browser saves migrate from the previous append-order format without resetting saved recipes.

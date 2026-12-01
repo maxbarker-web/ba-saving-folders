@@ -16,7 +16,7 @@ export const recipes=[
 {id:'chowder',name:'Spicy Cod and Potato Chowder',image:'home2-imgImage2',author:'Bon Appétit',time:'1 hour',type:'Fish'},
 {id:'cod',name:'Roast Cod With Chorizo Crisp',image:'home1-imgImage',author:'Bon Appétit',time:'45 mins',type:'Fish'}
 ];
-export const initial=()=>({signedIn:true,saved:['summer','pork','chicken','orecchiette','peaches','tostadas','melts'],folders:[
+export const initial=()=>({folderCoverOrder:1,signedIn:true,saved:['summer','pork','chicken','orecchiette','peaches','tostadas','melts'],folders:[
 {id:'yummy',name:'Yummy Food',items:['orecchiette','peaches','tostadas','melts']},
 {id:'drinks',name:'Drinks',items:[]},
 {id:'dinner',name:'Dinner ideas Summer 2026',items:['orecchiette','peaches','tostadas','melts']},
