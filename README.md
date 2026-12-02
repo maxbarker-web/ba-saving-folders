@@ -21,10 +21,12 @@ Serve index.html with a static server. The included browser test covers saving, 
 ## Design-system mapping
 `ba-tokens.css` is generated from the local BADesignSystem design_tokens.json light-theme, spacing, radius and typography primitives. `ba-components.css` ports the AppUI layout rules from XLargeCardView (16pt content inset plus 32pt title inset), RecipeCard (138pt medium / 214pt large), RecipeCarousel (16pt gutters, 12pt gaps), and SectionHeaderTitleView. Fonts are copied from the same BADesignSystem font bundle as the app. Native SwiftUI components are represented by HTML/CSS equivalents in this browser demo.
 
-Folder covers follow folder-addition order (newest first). The drawer uses the newest recipe, while folder cards use up to four newest recipes with the Figma 1/2/3/4-image layouts. Removing an item reveals the next newest; removing and adding it again makes it newest. Existing browser saves migrate from the previous append-order format without resetting saved recipes.
+Folder covers follow folder-addition order (newest first). User folder cards and the drawer use the newest recipe. All Saved Recipes uses up to four newest saved recipes, forming a 2×2 collage when four are available. Removing an item reveals the next newest; removing and adding it again makes it newest. Existing browser saves migrate from the previous append-order format without resetting saved recipes.
 
 Folders in the Saved grid and saving drawer share a newest-activity-first order. All Saved Recipes remains pinned before user folders. Creating a folder, even when empty, or adding a recipe promotes it; renames do not. The last-addition order is stored in browser state and survives reload.
 
 A newly created empty folder appears at the top after All Saved and moves down as other folders are created or receive recipes. Previously emptied folders and old empty demo folders stay below active folders. Removing the final recipe demotes a previously populated folder.
 
 The Saved-page New action opens the New folder name input directly and creates an empty folder. New inside the saving drawer opens the same creation sheet, then returns to the drawer with the current recipe added to the new folder.
+
+December 2026 feedback: creation uses the Figma plus asset throughout. Folder-list menus anchor beside the selected folder and stay inside the phone; menus inside a folder keep their existing placement. Empty folders retain the 24px folder icon on the grey background.

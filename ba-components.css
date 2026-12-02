@@ -83,3 +83,8 @@ body,button,input,textarea{font-family:var(--ba-font-body);font-synthesis:none}
 .card-open{flex-shrink:0}
 .recent{min-height:0;padding-bottom:var(--ba-space-base);scroll-padding-inline:var(--ba-page-gutter);scroll-snap-type:x proximity}
 .recent>.card{scroll-snap-align:start}
+
+/* Updated Figma folder covers and creation icon. */
+.new{gap:8px}.new .icon{width:18px;height:18px}
+.folder-art.single,.drawer-cover{background:#f5f5f5}
+.folder-art.single>.icon{width:24px;height:24px}
