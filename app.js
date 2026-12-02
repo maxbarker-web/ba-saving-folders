@@ -72,7 +72,7 @@ if(k==='new'||k==='rename'){const input=$('#folder-name'),commit=$('#commit-name
 modal=from==='drawer'?{kind:'drawer'}:null;persist();const previousScroll=screen.scrollTop;render(true);screen.scrollTop=previousScroll;notify(k==='new'?'Folder created':'Folder renamed');};input.focus({preventScroll:true});}
 else if(k==='comments')$('.comment-form').onsubmit=e=>{e.preventDefault();const text=$('.comment-form textarea').value.trim();if(!text)return;state.comments.push({id:active,text});persist();renderModal();};
 else focusModal();}
-function positionFolderMenu(){if(!modal?.anchor)return;const menu=layers.querySelector('.menu'),base=phone.getBoundingClientRect(),anchor=modal.anchor,scale=base.width/phone.offsetWidth;const edge=8,gap=6,w=menu.offsetWidth,h=menu.offsetHeight;const right=(anchor.right-base.left)/scale,bottom=(anchor.bottom-base.top)/scale,top=(anchor.top-base.top)/scale;const x=Math.max(edge,Math.min(right-w,phone.offsetWidth-w-edge));const y=bottom+gap+h<=phone.offsetHeight-edge?bottom+gap:Math.max(edge,top-h-gap);Object.assign(menu.style,{left:x+'px',top:y+'px',right:'auto'});}
+function positionFolderMenu(){if(!modal?.anchor)return;const menu=layers.querySelector('.menu'),base=phone.getBoundingClientRect(),anchor=modal.anchor,scale=base.width/phone.offsetWidth;const edge=8,w=menu.offsetWidth,h=menu.offsetHeight;const right=(anchor.right-base.left)/scale,top=(anchor.top-base.top)/scale;const x=Math.max(edge,Math.min(right-w,phone.offsetWidth-w-edge));const y=Math.max(edge,Math.min(top,phone.offsetHeight-h-edge));Object.assign(menu.style,{left:x+'px',top:y+'px',right:'auto'});}
 function focusModal(){layers.querySelector('[role="dialog"] button')?.focus({preventScroll:true});}
 function removeRecipe(id){const before=structuredClone(state);state.saved=state.saved.filter(x=>x!==id);state.folders.forEach(f=>f.items=f.items.filter(x=>x!==id));modal=null;render(true);notify('Recipe unsaved',()=>state=before);}
 document.addEventListener('click',async e=>{
@@ -82,7 +82,7 @@ if(a==='dismiss'){closeModal();return;}
 if(a==='save'||a==='card-save'){startSave(id||active);return;}
 if(a==='toggle-folder'){const f=state.folders.find(f=>f.id===id);if(f.items.includes(active)){f.items=f.items.filter(x=>x!==active);}else{f.items=[active,...f.items];f.isNewEmpty=false;f.lastAddedOrder=nextFolderAddition();}persist();renderModal();return;}
 if(a==='new'||a==='rename'){show({kind:a,id,from:modal?.kind==='drawer'?'drawer':null});return;}
-if(a==='recipe-menu'||a==='folder-menu'){show({kind:a,id,anchor:a==='folder-menu'&&view==='saved'?b.getBoundingClientRect():null});return;}
+if(a==='recipe-menu'||a==='folder-menu'){show({kind:a,id,anchor:a==='folder-menu'?b.getBoundingClientRect():null});return;}
 if(a==='manage'){active=id;show({kind:'drawer'});return;}
 if(a==='delete'){show({kind:'delete',id});return;}
 if(a==='confirm-delete'){const before=structuredClone(state);state.folders=state.folders.filter(f=>f.id!==id);modal=null;if(view==='folder'&&folderId===id){view='saved';history=[];}render(true);notify('Folder deleted',()=>state=before);return;}
