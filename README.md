@@ -34,3 +34,5 @@ December 2026 feedback: creation uses the Figma plus asset throughout. Folder an
 Revised Saved hierarchy follows Figma node 34881:241961: user folders in a 151px horizontal carousel above an inline All Saved two-column recipe list with count and search. The previous Recently Saved strip and All Saved folder tile are removed from this page.
 
 Folders launch demo now starts on Saved Recipes with no recipes or folders. A fresh browser-state namespace preserves earlier demo data. The introduction stays until explicitly dismissed (including after saving and page reloads); creating a folder replaces it with the carousel. Dismissal persists across visits. Restart resets this launch scenario. Home profile retains populated/one-save/empty/signed-out scenarios.
+
+With zero saved recipes, Saved always shows the complete empty state. After the first recipe is saved, users with no folders see the introduction unless they previously dismissed it.
