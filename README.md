@@ -30,3 +30,5 @@ A newly created empty folder appears at the top after All Saved and moves down a
 The Saved-page New action opens the New folder name input directly and creates an empty folder. New inside the saving drawer opens the same creation sheet, then returns to the drawer with the current recipe added to the new folder.
 
 December 2026 feedback: creation uses the Figma plus asset throughout. Folder and recipe-card action menus anchor over the tapped three-dot button in both the folder list and folder detail, clamped to stay inside the phone. Empty folders retain the 24px folder icon on the grey background.
+
+Revised Saved hierarchy follows Figma node 34881:241961: user folders in a 151px horizontal carousel above an inline All Saved two-column recipe list with count and search. The previous Recently Saved strip and All Saved folder tile are removed from this page.
