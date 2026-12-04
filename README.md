@@ -32,3 +32,5 @@ The Saved-page New action opens the New folder name input directly and creates a
 December 2026 feedback: creation uses the Figma plus asset throughout. Folder and recipe-card action menus anchor over the tapped three-dot button in both the folder list and folder detail, clamped to stay inside the phone. Empty folders retain the 24px folder icon on the grey background.
 
 Revised Saved hierarchy follows Figma node 34881:241961: user folders in a 151px horizontal carousel above an inline All Saved two-column recipe list with count and search. The previous Recently Saved strip and All Saved folder tile are removed from this page.
+
+Folders launch demo now starts on Saved Recipes with no recipes or folders. A fresh browser-state namespace preserves earlier demo data. The introduction stays until explicitly dismissed (including after saving and page reloads); creating a folder replaces it with the carousel. Dismissal persists across visits. Restart resets this launch scenario. Home profile retains populated/one-save/empty/signed-out scenarios.

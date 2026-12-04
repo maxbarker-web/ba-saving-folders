@@ -111,3 +111,15 @@ body,button,input,textarea{font-family:var(--ba-font-body);font-synthesis:none}
 .all-saved-search{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
 .all-saved-search .icon{width:24px;height:24px;filter:brightness(0)}
 .all-saved-list .recipe-grid{gap:12px 8px}
+
+/* Folders launch introduction: explicitly dismissed and persisted. */
+.saved-heading-label{display:flex;align-items:center;gap:8px}
+.folders-intro{height:163px;background:var(--ba-color-background-secondary);border-radius:16px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.folders-intro p{margin:0;padding:0 24px;text-align:center;font:16px/22px var(--ba-font-body)}
+.folders-intro-dismiss{position:absolute;right:5px;top:5px;width:24px;height:24px}
+.folders-intro-new{height:40px;padding:8px 16px;background:#dbea46;border-radius:32px;gap:8px}
+.saved-folders:has(.folders-intro)+.all-saved-list{margin-top:20px}
+.saved-inline-empty{position:relative;padding:40px 0 20px}
+.saved-inline-empty .saved-empty{position:static}
+.empty-bookmark{display:flex;justify-content:center;margin:0 auto 20px}
+.empty-bookmark .icon{width:24px;height:24px;filter:invert(55%) sepia(54%) saturate(1026%) hue-rotate(318deg) brightness(104%)}
